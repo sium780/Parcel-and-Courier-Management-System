@@ -629,3 +629,35 @@ The project is divided into five end-to-end ownership areas. Each owner is respo
 - Branch movement is represented by the parcel's current branch and tracking record; there is no routing engine.
 - User and parcel data is kept in memory while the program runs and is written to text files on normal exit.
 - `agents.txt` is present for the initial project layout but is not used by the current loader.
+
+## Browser application and global deployment
+
+The project now supports both desktop Swing and browser modes.
+
+Run locally in a browser:
+
+```powershell
+javac -encoding UTF-8 -d .\out (Get-ChildItem .\src -Filter *.java -Recurse | ForEach-Object { $_.FullName })
+$env:PORT="8080"
+java -cp .\out main.Main web
+```
+
+Open `http://localhost:8080`.
+
+Deploy globally with Docker on Render:
+
+1. Push this repository to GitHub.
+2. Create a new Render Web Service.
+3. Connect the GitHub repository.
+4. Render detects the `Dockerfile` and `render.yaml`.
+5. Use the free instance option and deploy.
+6. Render provides a public HTTPS URL.
+
+Alternatively, any Docker-capable host can build and run this repository with:
+
+```powershell
+docker build -t courier-app .
+docker run -p 8080:8080 -e PORT=8080 courier-app
+```
+
+GitHub Pages hosts only static files and cannot run this Java application or its backend services. A platform with Java/Docker support is required for a live public URL.

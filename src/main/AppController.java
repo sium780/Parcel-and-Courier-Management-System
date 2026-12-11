@@ -143,6 +143,16 @@ public class AppController {
         javax.swing.SwingUtilities.invokeLater(() -> new GuiFrame(this).setVisible(true));
     }
 
+    public void startWeb(int port) {
+        dataLoader.loadAll(userManager, branchManager, parcelManager, paymentService);
+        createDefaultBranchIfEmpty();
+        new web.WebServer(this, port).start();
+    }
+
+    public void saveData() {
+        dataLoader.saveAll(userManager, branchManager, parcelManager, paymentService);
+    }
+
     public UserManager getUserManager() { return userManager; }
     public ParcelManager getParcelManager() { return parcelManager; }
     public BranchManager getBranchManager() { return branchManager; }

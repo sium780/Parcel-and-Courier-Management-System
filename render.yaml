@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: parcel-courier-management
+    runtime: docker
+    plan: free
+    healthCheckPath: /
